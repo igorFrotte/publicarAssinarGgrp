@@ -1,0 +1,57 @@
+version: "3.8"
+services:
+  servidor:
+    build: .
+    image: noticias_app:latest
+    command: python server.py
+    ports:
+      - "50051:50051"
+    networks:
+      - cluster
+
+  publisher:
+    build: .
+    image: noticias_app:latest
+    command: python publisher.py
+    depends_on:
+      - servidor
+    stdin_open: true
+    tty: true
+    networks:
+      - cluster
+
+  cliente1:
+    build: .
+    image: noticias_app:latest
+    command: python client.py Cliente1
+    depends_on:
+      - servidor
+    stdin_open: true
+    tty: true
+    networks:
+      - cluster
+
+  cliente2:
+    build: .
+    image: noticias_app:latest
+    command: python client.py Cliente2
+    depends_on:
+      - servidor
+    stdin_open: true
+    tty: true
+    networks:
+      - cluster
+
+  cliente3:
+    build: .
+    image: noticias_app:latest
+    command: python client.py Cliente3
+    depends_on:
+      - servidor
+    stdin_open: true
+    tty: true
+    networks:
+      - cluster
+
+networks:
+  cluster:

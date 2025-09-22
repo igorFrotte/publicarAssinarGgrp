@@ -1,0 +1,21 @@
+syntax = "proto3";
+package noticias;
+
+service NoticiasService {
+  rpc PublicarNoticia(Noticia) returns (Resposta);
+  rpc Assinar(AssinaturaRequest) returns (stream Noticia);
+}
+
+message Noticia {
+  string titulo = 1;
+  string conteudo = 2;
+  string autor = 3;
+}
+
+message AssinaturaRequest {
+  string nome_cliente = 1;
+}
+
+message Resposta {
+  string mensagem = 1;
+}
