@@ -76,5 +76,5 @@ docker compose run --rm -it cliente3
 
 Cada cliente receberá:
 
-As 3 últimas notícias já publicadas.
-Todas as novas notícias em tempo real.
+- As 3 últimas notícias já publicadas.
+- Todas as novas notícias em tempo real.
